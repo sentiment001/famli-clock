@@ -16,6 +16,7 @@ variables, no external files to go missing.
 | `run-fixtures.js` | The 28 spec fixtures, diffed against `fixture_table.txt`, plus the wage cap parity check against `famli_ref.py`. |
 | `run-boundaries.js` | Phase edges, notice versus payment direction, holiday and countdown guards, the undated rows. |
 | `run-dom.js` | Renders the real page in jsdom and asserts the outputs are on screen. |
+| `run-regressions.js` | 24 checks pinning the input handling fixed on 23 Nov 2026: negative, fractional and absurd numbers, hand-edited share links, refinement values, pace table wrapper. |
 | `vercel.json` | Headers and a short cache, so the October wage cap change propagates. |
 
 `index.html` has no dependency on any sibling file. Open it from disk, email it, or
@@ -33,6 +34,7 @@ npm install --no-save jsdom     # --no-save: the repo carries no package.json an
 node run-fixtures.js     # 28 fixtures plus 4 wage cap parity checks
 node run-boundaries.js   # 58 date, phase, undated-row and decision-clock checks
 node run-dom.js          # 162 render checks
+node run-regressions.js  # 24 input-handling checks (23 Nov 2026)
 python3 fixtures.py > /tmp/t && diff /tmp/t fixture_table.txt   # reference engine still matches the table
 ```
 

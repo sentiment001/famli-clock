@@ -6,6 +6,7 @@ load-engine.js
 run-fixtures.js
 run-boundaries.js
 run-dom.js
+run-regressions.js
 node_modules
 package-lock.json
 

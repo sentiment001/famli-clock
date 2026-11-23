@@ -419,16 +419,29 @@ ol.stages .bd{color:var(--ink3);font-size:.8rem;white-space:nowrap}
 .limits .fixnote b{color:var(--ink)}
 .hidden{display:none !important}
 
+/* Pace tables carry long dollar figures that do not wrap. The wrapper keeps an
+   extreme payroll from pushing the page sideways; the small-screen rule below makes
+   ordinary figures fit without scrolling at 320px. */
+.pacewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:400px){
+  table.pace{font-size:.78rem}
+  table.pace th,table.pace td{padding:.4rem .18rem}
+  table.pace th{letter-spacing:.03em}
   .split{grid-template-columns:1fr}
   .dates .dt{width:5.8rem;font-size:.8rem}
   .railkey{font-size:.55rem;letter-spacing:.05em}
+}
+@media (max-width:360px){
+  table.pace{font-size:.72rem}
+  table.pace th{font-size:.58rem;letter-spacing:0}
+  table.pace th,table.pace td{padding:.38rem .12rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 /* screen: the report furniture is hidden */
 .printhead,.printfoot,.printtitle,.cover,.closing{display:none}
 
 @media print{
+  .pacewrap{overflow:visible}
   /* Bottom margin reserves room for the running footer, which is position:fixed
      and repeats on every sheet. 18mm was chosen by measurement, not taste: swept
      against nine input scenarios, it gives 11.1mm of clearance between the last
@@ -1577,9 +1590,22 @@ var money = F.money, longDate = F.longDate;
    server call. A user in Hawaii at 11pm would otherwise see yesterday's phase while
    Maryland has already moved on. Intl gives us the Maryland civil date directly.
    ?d=YYYY-MM-DD overrides it, for QA only. */
+/* A YYYY-MM-DD string that names a real calendar day. */
+function isRealDate(v){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v))) return false;
+  var d = new Date(v + 'T00:00:00Z');
+  return !isNaN(d.getTime()) && d.toISOString().slice(0,10) === v;
+}
+/* Form and link values arrive as text. Number() rather than parseInt, so that 12.5
+   and 1e2 are read as what they are instead of being cut to 12 and 1. Blank is NaN. */
+function num(v){ v = String(v == null ? '' : v).trim(); return v === '' ? NaN : Number(v); }
+function wholeOrNull(v){ var n = num(v); return (Number.isInteger(n) && n >= 0) ? n : null; }
+function amountOrNull(v){ var n = num(v); return (isFinite(n) && n >= 0) ? n : null; }
+function payDateOrNull(v){ return (isRealDate(v) && v >= '2027-01-01' && v <= '2027-12-31') ? v : null; }
+var MAX_PEOPLE = 1000000, MAX_PAY = 1e12;
 function marylandToday(){
   var q = new URLSearchParams(location.search).get('d');
-  if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+  if (q && isRealDate(q)) return q;
   try {
     return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',
       year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -1674,9 +1700,9 @@ var st = { hc:null, hw:null, fp:null, dp:'not_started' };
 function readForm(){
   return {
     business_name: ($('biz').value || '').trim().slice(0,80),
-    md_employees: parseInt($('md').value,10),
-    ein_employees: parseInt($('ein').value,10),
-    md_payroll: parseFloat($('pay').value),
+    md_employees: num($('md').value),
+    ein_employees: num($('ein').value),
+    md_payroll: num($('pay').value),
     pay_frequency: $('freq').value,
     considering_private_plan: $('priv').checked,
     sole_owner_only_employee: $('sole').checked,
@@ -1790,11 +1816,11 @@ function render(r){
             + (r.cap_bites ? 'Your higher earners hit the '+CAP+' cap partway through, so contributions are front loaded and later quarters are smaller. '
                            : 'Your band changes during the year, so the rate changes with it. ')
             + 'The quarter by quarter split is below.</div>')
-      + '<table class="pace" style="margin-top:.9rem"><thead><tr><th>Quarter</th><th>Rate</th><th>Wages counted</th><th>Due</th></tr></thead><tbody>'
+      + '<div class="pacewrap"><table class="pace" style="margin-top:.9rem"><thead><tr><th>Quarter</th><th>Rate</th><th>Wages counted</th><th>Due</th></tr></thead><tbody>'
       + r.quarters.map(function(q){
           return '<tr><td>Q'+q.quarter+'</td><td>'+(q.rate_bp/100).toFixed(2)+'%</td><td>'+money(q.base_cents)+'</td><td>'+money(q.due_cents)+'</td></tr>';
         }).join('')
-      + '</tbody></table>'
+      + '</tbody></table></div>'
       + '<p class="note">Rate '+src('0.9% total for 2027',S.contributions)+'. Wages counted stop at the Social Security cap per person per year '+src('COMAR 09.42.02.04A',S.comar)+'. Cap figure '+src(CAPW.srcLabel,S.ssaCap)+'. '
         + 'The Secretary sets each later year\u2019s rate by 1 November and the law caps it at 1.2% of wages '+src('LE 8.3-601',S.rate)+'.</p>'
       + disc('What could move these numbers', esc(D1) + (r.base_mode==='even' ? '</p><p>'+esc(DEVEN) : ''))
@@ -1924,6 +1950,7 @@ function refineHTML(r){
       : '<b>Showing the safe default.</b> Notice by <b>'+esc(longDate(r.notice.notice_by))+'</b>, which works at every pay frequency. Add your first 2027 pay date above for your own, which is usually later.')
     + '</div>';
 
+  h += '<div class="flag warn hidden" id="refErr" role="alert"></div>';
   h += '<button class="go" type="button" id="applyRef" style="margin-top:1rem">Update my figures</button>';
   h += disc('How much lower your real figure could be',
     'The number above is your ceiling, not an estimate that could go either way. Even wages give the largest possible taxable base, so every high earner you have pulls the real figure down and none of them can push it up. These two fields find the difference, which for a firm with one very high earner can be 70%. '
@@ -1937,10 +1964,15 @@ function bindRefinements(r){
   var b = $('applyRef'); if (!b) return;
   b.addEventListener('click', function(){
     var hc = $('hc').value.trim(), hw = $('hw').value.trim(), fp = $('fp').value;
-    st.hc = hc==='' ? null : parseInt(hc,10);
-    st.hw = hw==='' ? null : parseFloat(hw);
-    st.fp = fp || null;
-    if (st.hc===null && st.hw!==null) st.hc = null;
+    var bad = null;
+    if (hc !== '' && wholeOrNull(hc) === null) bad = 'Enter the number of people as a whole number, zero or more.';
+    else if (hw !== '' && amountOrNull(hw) === null) bad = 'Enter their total pay as a number, zero or more.';
+    else if (fp !== '' && payDateOrNull(fp) === null) bad = 'Enter a first pay date in 2027.';
+    var re = $('refErr');
+    if (bad){ re.textContent = bad; re.classList.remove('hidden'); return; }
+    st.hc = hc==='' ? null : wholeOrNull(hc);
+    st.hw = hw==='' ? null : amountOrNull(hw);
+    st.fp = fp ? payDateOrNull(fp) : null;
     run(true);
   });
   var dp = document.getElementById('dp');
@@ -1983,14 +2015,14 @@ function doiHTML(r){
         + '<li>FAMLI decides <span class="bd">15 business days, set by regulation</span></li></ol>';
     }
 
-    h += '<table class="pace"><thead><tr><th>Pace</th><th>Days left</th><th>Earliest you could submit</th><th>Decision by</th><th>Fits?</th></tr></thead><tbody>'
+    h += '<div class="pacewrap"><table class="pace"><thead><tr><th>Pace</th><th>Days left</th><th>Earliest you could submit</th><th>Decision by</th><th>Fits?</th></tr></thead><tbody>'
       + ['fast','typical','slow'].map(function(k){
           var v = d.verdict[k];
           return '<tr><td>'+k+'</td><td>'+d.totals_remaining[k]+'</td><td>'+(v.earliest_submission?esc(longDate(v.earliest_submission)):'n/a')+'</td>'
             + '<td>'+(v.decision_by?esc(longDate(v.decision_by)):'n/a')+'</td><td>'
             + (v.fits_with_resubmit_buffer ? 'yes, with room to resubmit' : (v.fits_deadline ? 'yes, no second chance' : 'no'))+'</td></tr>';
         }).join('')
-      + '</tbody></table>'
+      + '</tbody></table></div>'
       + '<p class="note">Submit by '+esc(longDate(d.resubmit_safe))+' and a rejected form can still be fixed and resubmitted. After that, your first attempt is your only attempt.</p>';
   } else {
     h += '<p>Contributions start 1 January 2027 either way, and your 2027 cash cost is the same. Plan for the State Plan now and apply for a private plan for 2028 when applications open in summer 2027. '+src('Private plans',S.privatePlans)+'</p>';
@@ -2261,12 +2293,19 @@ function bindCapture(r){
 function run(keepScroll){
   var i = readForm(), e = $('err');
   e.classList.add('hidden');
+  function stop(t){ e.textContent = t; e.classList.remove('hidden'); $('out').innerHTML = ''; }
   if (isNaN(i.md_employees) || isNaN(i.ein_employees) || isNaN(i.md_payroll)){
-    e.textContent = 'Fill in all three numbers and we will work it out.'; e.classList.remove('hidden'); return;
+    stop('Fill in all three numbers and we will work it out.'); return;
+  }
+  if (!Number.isInteger(i.md_employees) || !Number.isInteger(i.ein_employees) || i.md_employees < 0 || i.ein_employees < 0){
+    stop('Employee counts must be whole numbers, zero or more.'); return;
+  }
+  if (i.md_payroll < 0){ stop('Maryland payroll cannot be below zero.'); return; }
+  if (i.md_employees > MAX_PEOPLE || i.ein_employees > MAX_PEOPLE || i.md_payroll > MAX_PAY){
+    stop('That number is too large to check. Look for an extra zero.'); return;
   }
   if (i.ein_employees < i.md_employees){
-    e.textContent = 'Total employees under the EIN cannot be fewer than your Maryland employees. Check the second box.';
-    e.classList.remove('hidden'); return;
+    stop('Total employees under the EIN cannot be fewer than your Maryland employees. Check the second box.'); return;
   }
   var r = window.FAMLI.compute(i);
   /* how far the refinement moved the answer, for the "it moved by" copy */
@@ -2330,14 +2369,16 @@ function readURL(){
   var p = new URLSearchParams(location.search);
   if (!p.get('md')) return;
   $('md').value=p.get('md')||''; $('ein').value=p.get('ein')||''; $('pay').value=p.get('pay')||'';
-  if (p.get('freq')) $('freq').value=p.get('freq');
+  if (p.get('freq') && $('freq').querySelector('option[value="'+p.get('freq').replace(/[^a-z_]/g,'')+'"]')) $('freq').value=p.get('freq');
   $('priv').checked = p.get('pp')==='1';
   $('sole').checked = p.get('so')==='1';
   $('soleWrap').classList.toggle('hidden', parseInt($('ein').value,10)!==1);
-  if (p.get('hc')!=null) st.hc=parseInt(p.get('hc'),10);
-  if (p.get('hw')!=null) st.hw=parseFloat(p.get('hw'));
-  if (p.get('fp')) st.fp=p.get('fp');
-  if (p.get('dp')) st.dp=p.get('dp');
+  /* A link can be edited by hand. Anything that does not read cleanly is dropped
+     rather than passed on, so a bad value can never reach the engine as NaN. */
+  st.hc = wholeOrNull(p.get('hc'));
+  st.hw = amountOrNull(p.get('hw'));
+  st.fp = payDateOrNull(p.get('fp'));
+  if (p.get('dp') && window.FAMLI.DOI_PROGRESS.some(function(x){ return x.key === p.get('dp'); })) st.dp = p.get('dp');
   run(true);
 }
 readURL();
