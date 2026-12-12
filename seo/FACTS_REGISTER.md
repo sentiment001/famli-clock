@@ -433,22 +433,44 @@ Friday. None of 2 Aug or 1 Nov 2027 is in the tool's holiday table.
 internal date that clears every pay frequency. The softened P3 lead says "our safe default"
 and "It is not set in law" (R11 is the rule it stands in for). It is never called a deadline.
 
+| R13 | A Declaration was required to keep 2027 contributions in escrow rather than remit them; it was not the application (F2 "What the Declaration of Intent was"; payroll providers row) | "were required to submit a Declaration of Intent (DOI)"; "you must hold all contributions in an escrow account" | https://paidleave.maryland.gov/employers/understand-your-plan/ |
+| R14 | If the plan is not approved by the date the Secretary announces, the escrow goes to the State with interest and penalties (F2 page, calculator expiry row, deadlines-2027 row). Replaces the unsupported "approved before 1 January 2028" wording | COMAR 09.42.03.10A(1)(h): "not approved for an EPIP before the date announced by the Secretary"; "any interest and penalties for late payment"; A(1)(i) escrow "shall be used to remit payment" | https://regs.maryland.gov/us/md/exec/comar/09.42.03.10 |
+| R15 | Carriers may charge an employer more than the State Plan (kept, re-read) | "Private plans can charge employers more than the State Plan rate." | https://paidleave.maryland.gov/employers/understand-your-plan/ |
+| R16 | A private plan cannot withhold more from employees than the State Plan's employee rate, 0.45% in 2027 (kept; now cited to the Department) | "You cannot withhold more than the employee contribution rate under the State Plan" | same |
+| R17 | The application fee is annual and approval lasts one year (kept, re-read) | "will need to pay an annual application fee"; COMAR 09.42.03.05H approval "expires 1 year after the effective date" | same; https://regs.maryland.gov/us/md/exec/comar/09.42.03.05 |
+| R18 | Self-insurance needs 50 or more employees (F2 page and FAQ; "localized in Maryland" dropped, it belongs to the commercial fee rule) | COMAR 09.42.03.05K(1): "Any employer with 50 or more employees may apply for a self-insured EPIP." | https://regs.maryland.gov/us/md/exec/comar/09.42.03.05 |
+
+**Q2 and Q3 stay live through the on-time payment day.** The calculator dates the rows at the
+regulation's due date (31 Jul, 31 Oct 2027) and keeps them as the next move, marked "pay by
+Mon", until the next business day has passed (R8). Reports are due on the due date itself (R9).
+
+**Private plan page re-verified in full on 12 December 2026.** Every sentence it cites was
+re-read today (R1 to R5, R12 to R18, COMAR 09.42.03.10A(1)(d) and A(5)), so its
+last-verified line moves to 12 December 2026 (`PAGE_VERIFIED`). Its sources list no longer
+names the consultation form or the April 2026 private plan FAQ, which the page no longer cites.
+
 **Held back under gate 2 (not published):**
 - That the summer 2027 application is "for 2028". No primary source read today says which
   year an approved plan covers (the April 2026 private plan FAQ does not give a 2028 start).
   The F2 page now says "the private plan application" and drops the old "for 2028" wording.
 - An exact opening date for applications. The Department says only "summer 2027".
+- A fixed "approved before 1 January 2028" date. COMAR ties it to a date the Secretary
+  announces, which no source read today gives (R14).
+
+**Fixed in this branch after the independent check:** stale 15 November wording on the
+homepage (og and twitter descriptions, WebApplication description and featureList, JSON-LD
+FAQ, the "what this tool does not do" card), `/registration`, `/payroll-providers` and
+`llms.txt`; the calculator's "The window is open now" note once the window has closed.
 
 **Open, for the facts re-check (Chat 8), not changed here:**
 - COMAR 09.42.02.05D says "at least 1 pay period"; older site copy says "one full pay period".
-- "50 or more employees localized in Maryland" on the private plan page: COMAR 09.42.03.05K(1)
-  and the Department say "50 or more employees"; "localized" appears only in the
-  Department's commercial fee section.
 - `famli_ref.py` dates Q2 and Q3 at the next business day (2 Aug, 1 Nov 2027). The page now
-  dates them at the regulation's due date and says when payment is still timely. No harness
-  compares date lists, so nothing fails; reconcile when the reference is next touched.
-- Stale Declaration of Intent tense outside F2's page: the homepage JSON-LD FAQ ("When is the
-  Maryland FAMLI Declaration of Intent due?"), the homepage WebApplication description ("before
-  13 November 2026"), and `/registration` ("the window closes 15 November").
+  dates them at the regulation's due date and keeps them live until the on-time day. No
+  harness compares date lists, so nothing fails; reconcile when the reference is next touched.
+- `/deadlines-2027` says the Q2 and Q3 payments are "due Monday 2 August" and "due Monday 1
+  November". COMAR's due dates are 31 July and 31 October, with payment timely the next
+  business day (R7, R8). Reword to match.
 - `/maryland-paid-family-leave` item 5 says the first report and payment "are due 30 April
   2027"; reword before 1 May 2027.
+- After 31 January 2028 the calculator's P5 "Your next move" falls back to "Keep filing
+  quarterly" with the 30 April 2027 date. Same on main. Needs 2028 dates before then.

@@ -25,9 +25,10 @@ still apply once applications become available. %(src_pp)s</p>
 contributions to the State from April 2027. %(src_pp)s</p>
 
 <h2>What the Declaration of Intent was</h2>
-<p>An employer that wanted a private plan had to tell the Maryland Department of Labor first,
-during the 2026 window. That notice was the Declaration of Intent. It was not the
-application itself, which comes in summer 2027. %(src_pp)s</p>
+<p>An employer planning a private plan that wanted to keep its 2027 contributions in escrow,
+rather than remit them to the State, had to file a Declaration of Intent with the Maryland
+Department of Labor during the 2026 window. It was not the private plan application, which comes in
+summer 2027. %(src_pp)s</p>
 
 <h2>A private plan does not save you money in 2027</h2>
 <p>This is the sentence most employers have not heard, and it changes the decision.</p>
@@ -37,15 +38,15 @@ identical; only the destination changes. %(src_310A1d)s</p>
 <p>A 25-person employer on a $1.75m Maryland payroll collects %(e5_total)s during 2027 either
 way. With a private plan that money sits in escrow rather than going to Annapolis.</p>
 <p>And the escrow has an expiry on it: all Declarations of Intent lapse on <b>31 December
-2027</b>. Your plan has to be approved before 1 January 2028 or the escrowed money is remitted
-to the State with interest.</p>
+2027</b>. %(src_310A5)s If your plan is not approved by the date the Secretary announces, the
+escrowed money goes to the State with interest and penalties. %(src_310A1h)s</p>
 
 <h2>What a private plan has to be</h2>
 <p>A private plan must provide <b>the same level of benefits and service as the State Plan, or
 better</b>. %(src_pp)s Carriers set their own premiums and may charge an employer more than
 the State Plan would have. Two things are fixed: a carrier cannot cause more than 0.45 percent
-to be withheld from employees, and the annual application fee runs from $100 to $1,000 by
-headcount. %(src_305F)s Approval lasts one year and the fee is annual.</p>
+to be withheld from employees, %(src_pp)s and the annual application fee runs from $100 to
+$1,000 by headcount. %(src_305F)s Approval lasts one year and the fee is annual.</p>
 <div class="tblwrap">
 <table class="tbl">
 <caption>Annual private plan application fee, by employer size</caption>
@@ -63,9 +64,9 @@ headcount. %(src_305F)s Approval lasts one year and the fee is annual.</p>
 </div>
 
 <h2>Self-insuring, and the door that has already closed</h2>
-<p>Self-insurance requires <b>50 or more employees localized in Maryland</b>. There was an
+<p>Self-insurance requires <b>50 or more employees</b>. There was an
 exception for smaller employers, but it needed a FAMLI-compliant plan already in effect by
-<b>31 July 2026</b>, and that date has passed. %(src_305K)s If you have fewer than 50 Maryland
+<b>31 July 2026</b>, and that date has passed. %(src_305K)s If you have fewer than 50
 employees and did not already have a compliant plan in place by the end of July, a commercial
 plan through a carrier is the route open to you.</p>
 
@@ -80,6 +81,8 @@ deadline.</p>
 """ % {
         "src_pp": src("Maryland Department of Labor, private plans", S["privatePlans"]),
         "src_310A1d": src("COMAR 09.42.03.10A(1)(d)", S["comar"]),
+        "src_310A5": src("COMAR 09.42.03.10A(5)", S["comar"]),
+        "src_310A1h": src("COMAR 09.42.03.10A(1)(h)", S["comar"]),
         "src_305F": src("COMAR 09.42.03.05F", S["comar"]),
         "src_305K": src("COMAR 09.42.03.05K", S["comar"]),
         "e5_total": money(E5["annual_total"]),
@@ -99,7 +102,7 @@ deadline.</p>
               "you can still apply."),
         breadcrumb_name="Private plan application",
         tool_text=("The calculator works out your 2027 contributions and the FAMLI dates that apply "
-                   "to you. Tick the private plan box and it adds the private plan dates."),
+                   "to you."),
         body=body,
         faq=[
             ("When is the Maryland FAMLI private plan application due?",
@@ -121,10 +124,10 @@ deadline.</p>
              "No. The Declaration was not the application. Employers with an accepted Declaration "
              "must still apply in summer 2027, and applications are due <b>1 October 2027</b>."),
             ("Can a small Maryland employer self-insure its FAMLI plan?",
-             "Self-insurance requires 50 or more employees localized in Maryland. An exception for "
+             "Self-insurance requires 50 or more employees. An exception for "
              "smaller employers required a FAMLI-compliant plan already in effect by 31 July 2026, "
              "which has passed. A commercial plan through a carrier is the remaining route.",
-             "Only with 50 or more employees localized in Maryland. The exception for smaller "
+             "Only with 50 or more employees. The exception for smaller "
              "employers needed a compliant plan already in effect by <b>31 July 2026</b>, which has "
              "passed. A carrier plan is the remaining route."),
             ("What happens if I missed the 15 November 2026 Declaration of Intent deadline?",
@@ -137,8 +140,6 @@ deadline.</p>
         ],
         sources=[
             ("Maryland Department of Labor, Understand Your Plan", S["privatePlans"]),
-            ("Proof of Private Plan Consultation form", S["consultForm"]),
-            ("FAMLI private plan FAQs", S["privateFaq"]),
             ("COMAR 09.42.03, private employer plans", S["comar"]),
         ],
         related=[
@@ -153,7 +154,7 @@ deadline.</p>
         cta_bullets=[
             "<b>The application, planned backwards.</b> Applications are due 1 October 2027. We "
             "map the steps against where you are now.",
-            "<b>Escrow you can actually account for.</b> An approved plan means holding contributions "
+            "<b>Escrow you can actually account for.</b> An accepted Declaration means holding contributions "
             "rather than remitting them, every pay period, reconciled every quarter.",
             "<b>The rest of the calendar, not just this deadline.</b> The Declaration expires 31 "
             "December 2027 and the plan application is due 1 October 2027. Both are easy to lose.",
@@ -196,7 +197,7 @@ payroll frequency.</td></tr>
 <tr><th>Mon 1 Nov 2027</th><td>The Secretary must set the 2028 contribution rate</td>
 <td>Not a duty. The statute caps the rate at 1.2 percent.</td></tr>
 <tr><th>Fri 31 Dec 2027</th><td>All Declarations of Intent expire</td>
-<td>The plan must be approved before 1 January 2028 or the escrow is remitted with interest.</td></tr>
+<td>If the plan is not approved by the date the Secretary announces, the escrow goes to the State with interest and penalties.</td></tr>
 <tr><th>January 2028</th><td>Benefits begin</td>
 <td>Employees can start claiming. The first claims land Monday 3 January 2028.</td></tr>
 <tr><th>Mon 31 Jan 2028</th><td>Q4 2027 report and payment</td>

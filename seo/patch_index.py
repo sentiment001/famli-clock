@@ -51,7 +51,7 @@ NEW_DESC = ("Free Maryland FAMLI calculator for employers. Your 2027 contributio
             "written notice date worked out from your own payroll calendar, and the private "
             "plan deadline. Five questions, no sign up.")
 NEW_OG_DESC = ("Free Maryland FAMLI calculator. Your 2027 contribution, your employee notice "
-               "date, and whether a private plan Declaration of Intent still fits. No sign up.")
+               "date, and the FAMLI dates that follow. No sign up.")
 
 H1_STATIC = ("Maryland FAMLI calculator: what your business owes in 2027 and the dates "
              "you must hit")
@@ -95,14 +95,13 @@ def build_ld():
              "operatingSystem": "Any", "inLanguage": "en-US",
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
              "description": "Free calculator for Maryland employers. Works out your 2027 FAMLI "
-                            "contribution, your employee notice date, and whether you can still "
-                            "file a Declaration of Intent for a private plan before 13 November "
-                            "2026.",
+                            "contribution, your employee notice date, and the FAMLI dates that "
+                            "follow.",
              "featureList": [
                  "2027 FAMLI contribution at 0.9 percent, split employer and employee",
                  "Small employer rate for fewer than 15 employees under one EIN",
                  "Written notice date derived from payroll frequency",
-                 "Private plan Declaration of Intent fit check",
+                 "Private plan dates",
                  "Printable employer report"],
              "creator": {"@id": "https://02launch.com/#org"}},
             {"@type": "FAQPage", "mainEntity": [
@@ -114,13 +113,12 @@ def build_ld():
                      "employer share. They still owe the employee share, and can take it out of "
                      "pay or cover it themselves."}},
                 {"@type": "Question",
-                 "name": "When is the Maryland FAMLI Declaration of Intent due?",
+                 "name": "When was the Maryland FAMLI Declaration of Intent due?",
                  "acceptedAnswer": {"@type": "Answer", "text":
-                     "Sunday 15 November 2026 for a private plan covering 2027. Friday 13 "
-                     "November is the last business day before it, which is the practical "
-                     "deadline because FAMLI customer care is closed at the weekend. The "
-                     "Declaration is a five stage process, not a form, and the insurance agent "
-                     "consultation alone typically takes about 15 business days to arrange."}},
+                     "The window ran from 1 September to 15 November 2026, and it has closed. "
+                     "Employers with an accepted Declaration must still apply for a private plan "
+                     "in summer 2027, and applications are due 1 October 2027. Employers that "
+                     "missed the window can still apply once applications become available."}},
                 {"@type": "Question",
                  "name": "Do Maryland employers have to give employees written notice?",
                  "acceptedAnswer": {"@type": "Answer", "text":

@@ -350,8 +350,20 @@ def main():
           bool(ppt) and "15 November" not in ppt.group(1))
     check("F2 private plan page: dated line says the window has closed",
           "Updated 12 December 2026" in pp and "has closed" in pp)
-    check("F2 private plan page: names the 1 October 2027 application date",
-          "1 October 2027" in pp)
+    check("F2 private plan page: title names the 1 October 2027 application date",
+          bool(ppt) and "1 October 2027" in ppt.group(1))
+    check("F2 private plan page: no unsupported escrow date or overstated DOI duty",
+          "approved before 1 January 2028" not in pp and "had to tell" not in pp)
+    # F2, site wide: nothing still presents the closed 15 November 2026 window as open.
+    stale = ["window closes 15 November", "Closes 15 November 2026",
+             "the 15 November private plan deadline", "Declaration of Intent still fits",
+             "before 13 November 2026", "When is the Maryland FAMLI Declaration of Intent due?",
+             "whether the time still fits", "approved before 1 January 2028"]
+    with open(os.path.join(d, "llms.txt")) as f_:
+        llms_now = f_.read()
+    hits = [(p_, s_) for p_, h_ in list(pages.items()) + [("llms.txt", llms_now)]
+            for s_ in stale if s_ in h_]
+    check("F2 no page or llms.txt presents the closed DOI window as open", not hits, str(hits[:4]))
     # F3: the paid family leave guide's to-do heading must stay true after 1 January.
     mpfl = pages.get("/maryland-paid-family-leave", "")
     check("F3 paid family leave guide: no 'before January' heading or summary",

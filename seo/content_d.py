@@ -138,7 +138,7 @@ of it, still have to happen.</li>
         ],
         related=[
             ("/private-plan-declaration-of-intent", "The Declaration of Intent",
-             "registration is stage three of five, and the window closes 15 November"),
+             "the window has closed, and private plan applications are due 1 October 2027"),
             ("/small-employer", "Employers under 15 staff",
              "you register either way; the rate is what differs"),
             ("/deadlines-2027", "Every 2027 deadline",
@@ -181,8 +181,8 @@ above. Can change mid-year in 2027.</td></tr>
 decides is expensive.</td></tr>
 <tr><th>First 2027 pay date and pay frequency</th><td>Derives the written notice date. Every
 client with a different pay calendar has a different deadline.</td></tr>
-<tr><th>Declaration of Intent status</th><td>Closes 15 November 2026. After that the answer is
-fixed for a year.</td></tr>
+<tr><th>Declaration of Intent status</th><td>The window closed on 15 November 2026. A client
+with an accepted Declaration must still apply for a private plan by 1 October 2027.</td></tr>
 <tr><th>Registration status and Authorized Officer</th><td>Blocks everything. The Login.gov
 identity step is client-side and you cannot do it for them.</td></tr>
 <tr><th>Wage cap in force</th><td>SSA resets it every October and it changes every client's

@@ -30,21 +30,22 @@ BUILD_DATE = "2026-10-31"
 # the next time its content changes. (31 October 2026: the footer map gained three
 # links on every page. That is navigation, not content, so it moves no date.)
 PAGE_MODIFIED = {
-    "/": "2026-10-14",
+    "/": "2026-12-12",
     "/small-employer": "2026-10-14",
     "/out-of-state-employees": "2026-10-14",
-    "/deadlines-2027": "2026-10-14",
-    "/payroll-providers": "2026-10-14",
+    "/deadlines-2027": "2026-12-12",
+    "/payroll-providers": "2026-12-12",
     "/employee-notice": "2026-09-21",
     "/private-plan-declaration-of-intent": "2026-12-12",
     "/maryland-paid-family-leave": "2026-12-12",
-    "/registration": "2026-09-21",
+    "/registration": "2026-12-12",
 }
 
 # The date each page's rules were last checked against its sources. Defaults to
 # VERIFIED. A page is listed here only when its own sources were read on a later
 # day; never move a page's date without re-reading what it cites.
 PAGE_VERIFIED = {
+    "/private-plan-declaration-of-intent": "12 December 2026",
     "/maryland-paid-family-leave": "31 October 2026",
     "/sick-and-safe-leave-vs-famli": "31 October 2026",
     "/social-security-wage-base-2027": "31 October 2026",
@@ -497,8 +498,8 @@ def llms_txt(meta):
 
 > A free calculator for Maryland employers. It works out the Maryland FAMLI (Family
 > and Medical Leave Insurance) contribution for 2027, the date the written notice to
-> employees is due, and whether the remaining time still fits a private plan
-> Declaration of Intent. Five inputs, no sign up, and a printable report.
+> employees is due, and the FAMLI dates that follow. Five inputs, no sign up, and a
+> printable report.
 
 Maryland FAMLI is administered by the Maryland Department of Labor, FAMLI Division.
 Colorado runs a separate paid leave program with the same name; nothing on this site
@@ -513,8 +514,6 @@ Rates and dates last verified against primary sources on %(verified)s.
   commencement" of withholding (COMAR 09.42.02.05D), so the deadline is derived from
   each employer's payroll frequency and first 2027 pay date. It is not a fixed
   calendar date and no agency publishes a per-employer answer.
-- Whether the remaining stages of a private plan Declaration of Intent still fit
-  before the window closes, at three different paces.
 - The cost of leaving the out-of-state headcount field blank on the quarterly wage
   report, which reclassifies a small employer from 0.45%% to 0.9%%.
 
@@ -534,11 +533,12 @@ Rates and dates last verified against primary sources on %(verified)s.
 - An employer that fails to make the deduction is considered to have elected to pay
   the employee's portion for each pay period missed, and cannot recover it.
   (COMAR 09.42.02.07A)
-- Employers intending to use a private plan submit a Declaration of Intent to the
-  FAMLI Division between 1 September and 15 November 2026. FAMLI decides within 15
-  business days. (COMAR 09.42.03.10A(2))
-- An approved private plan does not reduce the 2027 cash cost. The same contributions
-  are collected and held in escrow rather than remitted. (COMAR 09.42.03.10A(1)(d))
+- The private plan Declaration of Intent window ran from 1 September to 15 November
+  2026 and has closed. Private plan applications are due 1 October 2027. (Maryland
+  Department of Labor, Understand Your Plan)
+- An accepted Declaration of Intent does not reduce the 2027 cash cost. The same
+  contributions are collected and held in escrow rather than remitted.
+  (COMAR 09.42.03.10A(1)(d))
 - The first quarterly wage report and contribution payment, covering January to March
   2027, is due 30 April 2027.
 - Benefits become available in January 2028. 2027 is a collection year with no claims.
@@ -567,8 +567,7 @@ Rates and dates last verified against primary sources on %(verified)s.
   from payroll records.
 - It is not a filing. Nothing reaches Maryland. Employers still register, report and
   pay through the FAMLI portal themselves.
-- It cannot get a private plan approved. It says what the Declaration of Intent
-  involves and whether the time still fits. FAMLI decides.
+- It cannot get a private plan approved. FAMLI decides.
 - Figures use the %(cap_year)d Social Security wage cap of %(cap)s, published by SSA
   on %(cap_on)s.
 """ % {

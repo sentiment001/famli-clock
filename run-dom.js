@@ -601,10 +601,38 @@ fill(w5b, { md: 25, ein: 25, pay: 1750000 });
 var lead5 = w5b.document.querySelector('.lead').textContent;
 check('F4 after 2 Jul 2027 the next move is the Q2 report, not benefits',
   lead5.indexOf('Q2 report and payment') !== -1 && lead5.indexOf('Benefits begin') === -1, lead5.slice(0, 160));
-var w5c = load('?d=2027-08-02');
+var w5c = load('?d=2027-08-03');
 fill(w5c, { md: 25, ein: 25, pay: 1750000 });
 check('F4 the optional private plan row is never the next move',
   w5c.document.querySelector('.lead').textContent.indexOf('Q3 report and payment') !== -1);
+/* F4: the PDF cover and the email box use the same next date as the lead, never the optional row */
+var w5d = load('?d=2027-08-03');
+fill(w5d, { md: 25, ein: 25, pay: 1750000 });
+check('F4 cover next deadline skips the optional private plan row',
+  w5d.document.querySelector('.cover').textContent.indexOf('Fri 1 Oct 2027') === -1 &&
+  w5d.document.querySelector('.cover').textContent.indexOf('Sun 31 Oct 2027') !== -1);
+check('F4 email box next date skips the optional private plan row',
+  w5d.document.querySelector('.cap').textContent.indexOf('Sun 31 Oct 2027') !== -1);
+/* F4: Q2 stays live while a payment is still timely (COMAR 09.42.02.08E) */
+var w5e = load('?d=2027-08-01');
+var t5e = fill(w5e, { md: 25, ein: 25, pay: 1750000 });
+var lead5e = w5e.document.querySelector('.lead').textContent;
+check('F4 on Sun 1 Aug 2027 the next move is still Q2, payment on time until Mon 2 Aug',
+  lead5e.indexOf('Q2 report and payment') !== -1 && lead5e.indexOf('payment still on time until Mon 2 Aug 2027') !== -1, lead5e.slice(0, 200));
+check('F4 on Sun 1 Aug 2027 the Q2 row reads "pay by Mon", not passed', t5e.indexOf('pay by Mon') !== -1);
+var w5f = load('?d=2027-08-03');
+var t5f = fill(w5f, { md: 25, ein: 25, pay: 1750000 });
+check('F4 on Tue 3 Aug 2027 Q2 has passed', w5f.document.querySelector('.lead').textContent.indexOf('Q2 report') === -1);
+/* F2: with the private plan box ticked, the calculator no longer says the window is open */
+var w2c = load('?d=2026-12-12');
+var t2c = fill(w2c, { md: 25, ein: 25, pay: 1750000, priv: true });
+check('F2 ticked private plan after 15 Nov 2026: no "The window is open now"', t2c.indexOf('The window is open now') === -1);
+check('F2 ticked private plan after 15 Nov 2026: says the window has closed', t2c.indexOf('and it has closed') !== -1);
+check('F2 ticked private plan: no unsupported 1 Jan 2028 escrow date', t2c.indexOf('before 1 Jan 2028') === -1);
+/* F3: an exact notice date that has passed keeps its real day count */
+var w3p = load('?d=2026-12-30&md=25&ein=25&pay=1750000&freq=biweekly&fp=2027-01-08');
+var l3p = w3p.document.querySelector('.lead').textContent;
+check('F3 passed exact notice date still shows the day count', l3p.indexOf('6 days ago') !== -1 && l3p.indexOf('our safe default') === -1, l3p.slice(0, 160));
 var w4 = load('?d=2027-01-15');
 check('F4 P4 dates list is unchanged (no Q2 row yet)', fill(w4, { md: 25, ein: 25, pay: 1750000 }).indexOf('Q2 report and payment') === -1);
 
