@@ -168,17 +168,17 @@ deadline.</p>
 list rather than in a date slot.</p>
 <div class="tblwrap">
 <table class="tbl">
-<caption>Maryland FAMLI dates, from now to the first benefit claims</caption>
+<caption>Maryland FAMLI dates, from 2026 to the first benefit claims</caption>
 <thead><tr><th>Date</th><th>What is due</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><th>Open now, no deadline</th><td>Register the employer with FAMLI</td>
 <td>Required at one Maryland employee. Nothing else can happen until it is done.</td></tr>
 <tr><th>Tue 1 Sep to Sun 15 Nov 2026</th><td>Declaration of Intent, private plans only</td>
-<td>Friday 13 November is the last business day before the close.</td></tr>
+<td>The window has closed.</td></tr>
 <tr><th>%(ssa_day)s</th><td>SSA published the %(cap_year)d Social Security wage cap</td>
 <td>Not a duty. Every figure on this site uses it from that day.</td></tr>
 <tr><th>Wed 21 Oct 2026</th><td>Submit the Declaration early enough to survive a rejection</td>
-<td>15 business days before the deadline, which is FAMLI's decision window.</td></tr>
+<td>Passed. It was 15 business days before the deadline, which is FAMLI's decision window.</td></tr>
 <tr><th>December 2026, employer-specific</th><td>Written notice to employees before withholding</td>
 <td>At least one full pay period before your first 2027 pay date. Your date depends on your
 payroll frequency.</td></tr>
@@ -319,7 +319,7 @@ questions change from &ldquo;what does this cost&rdquo; to &ldquo;how do I handl
             ("/employee-notice", "The written notice",
              "the one date on this list that is yours alone"),
             ("/private-plan-declaration-of-intent", "The Declaration of Intent",
-             "the first hard deadline, and it is in November"),
+             "the window has closed, and private plan applications are due 1 October 2027"),
             ("/payroll-providers", "Payroll bureaus and bookkeepers",
              "the same calendar, multiplied by every client"),
         ],

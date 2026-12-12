@@ -465,7 +465,13 @@ line), `/registration` (body, to-do list, "does not do" list, call-to-action, re
 window has closed; the calculator's self-insurance flag no longer says "localized in
 Maryland" (R18) and, where Maryland staff are under 50 but total staff are 50 or more, says
 it may not be open and to check with FAMLI, because we have not confirmed whether staff
-outside Maryland count.
+outside Maryland count. Third pass: the calculator's closed Declaration card now says an
+accepted Declaration means escrow and a summer 2027 application, and otherwise the State Plan
+and a later application (R2 to R5, R13), with no "for 2028" and no "Plan for the State Plan
+now"; the stage-timing note shows only while the window is open; the self-insurance hedge no
+longer ends with a flat carrier-only line; the homepage and /deadlines-2027 date tables mark
+the window closed and the 21 October date passed; the /registration FAQ, body sentence and
+the /deadlines-2027 related link no longer treat the Declaration as upcoming.
 
 **Open, for the facts re-check (Chat 8), not changed here:**
 - COMAR 09.42.02.05D says "at least 1 pay period"; older site copy says "one full pay period".

@@ -33,7 +33,7 @@ all. Nothing in the calculation depends on either.
 npm install --no-save jsdom     # --no-save: the repo carries no package.json and never will
 node run-fixtures.js     # 28 fixtures plus 4 wage cap parity checks
 node run-boundaries.js   # 58 date, phase, undated-row and decision-clock checks
-node run-dom.js          # 194 render checks (32 added 12 Dec 2026 for the 2027 rollover)
+node run-dom.js          # 199 render checks (37 added 12 Dec 2026 for the 2027 rollover)
 node run-regressions.js  # 24 input-handling checks (23 Nov 2026)
 python3 fixtures.py > /tmp/t && diff /tmp/t fixture_table.txt   # reference engine still matches the table
 ```

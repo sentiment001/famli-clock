@@ -174,8 +174,8 @@ def content_block(ex):
 <tbody>
 <tr><th>Open now, no deadline</th><td>Register with FAMLI. Required at one Maryland employee,
 and it blocks everything else.</td></tr>
-<tr><th>1 Sep to 15 Nov 2026</th><td>Declaration of Intent, private plans only. Friday 13
-November is the last business day before the close.</td></tr>
+<tr><th>1 Sep to 15 Nov 2026</th><td>Declaration of Intent, private plans only. The window
+has closed.</td></tr>
 <tr><th>14 October 2026</th><td>The Social Security Administration set the 2027 wage base.
 The calculator uses it.</td></tr>
 <tr><th>December 2026, your own date</th><td>Written notice to employees, at least one full

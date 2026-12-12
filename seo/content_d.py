@@ -19,7 +19,7 @@ def build(ex):
 register online. There are no exceptions under state law.&rdquo; %(src_reg)s</p></blockquote>
 <p>One employee. No size threshold, no industry carve-out, no exemption for employers who
 intend to use a private plan. A small employer that pays no employer share still registers. An
-employer that has filed a Declaration of Intent still registers, because registration is a
+employer that filed a Declaration of Intent had to register first, because registration was a
 prerequisite for filing one.</p>
 <p>The one case that falls outside the program entirely is the sole owner who is the only
 person their entity employs. They are not an employer for FAMLI purposes and have nothing to
@@ -112,11 +112,11 @@ October 2027.</li>
              "though they pay no employer share."),
             ("Is there a deadline to register for Maryland FAMLI?",
              "No deadline is published. Registration is open now. In practice it blocks everything "
-             "else, including the Declaration of Intent for a private plan and the quarterly wage "
-             "report, so leaving it late has consequences even without a stated deadline.",
+             "else, including the quarterly wage report and the contribution payment, so leaving it "
+             "late has consequences even without a stated deadline.",
              "No published deadline; registration is open now. It <b>blocks everything else</b>, "
-             "including the Declaration of Intent and the quarterly wage report, so leaving it late "
-             "still costs you."),
+             "including the quarterly wage report and the payment, so leaving it late still costs "
+             "you."),
             ("What is a FAMLI Authorized Officer?",
              "A person legally permitted to act in an official capacity on behalf of the employer. "
              "They complete registration, can view and manage all aspects of the FAMLI account and "

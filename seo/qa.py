@@ -360,7 +360,10 @@ def main():
              "before 13 november 2026", "when is the maryland famli declaration of intent due?",
              "whether the time still fits", "approved before 1 january 2028",
              "five declaration of intent stages", "stage three of five", "five stages, one deadline",
-             "declaration of intent closes"]
+             "declaration of intent closes", "including the declaration of intent",
+             "plan for the state plan now", "last business day before the close",
+             "from now to the first benefit claims", "the first hard deadline, and it is in november",
+             "still registers, because registration is a prerequisite"]
     with open(os.path.join(d, "llms.txt")) as f_:
         llms_now = f_.read()
     def _norm(t_):

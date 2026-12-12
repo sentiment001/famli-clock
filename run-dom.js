@@ -647,6 +647,18 @@ var wsi2 = load('?d=2026-12-12');
 var tsi2 = fill(wsi2, { md: 20, ein: 20, pay: 1200000, priv: true });
 check('F2 self-insurance: 20 in total still reads "You cannot self insure"',
   tsi2.indexOf('You cannot self insure.') !== -1 && tsi2.indexOf('you have 20 in total') !== -1);
+/* F2: the closed Declaration card gives the right next step and drops the stage timings */
+check('F2 closed DOI card: no unsupported "for 2028" or "Plan for the State Plan now"',
+  tsi2.indexOf('for 2028') === -1 && tsi2.indexOf('Plan for the State Plan now') === -1);
+check('F2 closed DOI card: says applications are due 1 October 2027', tsi2.indexOf('Applications are due 1 October 2027.') !== -1);
+check('F2 closed DOI card: no stage-timing note once the window has closed',
+  tsi2.indexOf('How we built the timings') === -1);
+var wopen = load('?d=2026-10-20');
+check('F2 open window (P2) still shows the stage-timing note',
+  fill(wopen, { md: 25, ein: 25, pay: 1750000, priv: true }).indexOf('How we built the timings') !== -1);
+check('F2 self-insurance "may not be open" no longer ends with a flat carrier-only line',
+  tsi.indexOf('A commercial plan through a carrier is the route open to you') === -1 &&
+  tsi.indexOf('If self insurance is not open to you, a commercial plan through a carrier is the route.') !== -1);
 var w4 = load('?d=2027-01-15');
 check('F4 P4 dates list is unchanged (no Q2 row yet)', fill(w4, { md: 25, ein: 25, pay: 1750000 }).indexOf('Q2 report and payment') === -1);
 

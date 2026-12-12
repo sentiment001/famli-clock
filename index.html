@@ -904,8 +904,8 @@ this tells you your date.</p>
 <tbody>
 <tr><th>Open now, no deadline</th><td>Register with FAMLI. Required at one Maryland employee,
 and it blocks everything else.</td></tr>
-<tr><th>1 Sep to 15 Nov 2026</th><td>Declaration of Intent, private plans only. Friday 13
-November is the last business day before the close.</td></tr>
+<tr><th>1 Sep to 15 Nov 2026</th><td>Declaration of Intent, private plans only. The window
+has closed.</td></tr>
 <tr><th>14 October 2026</th><td>The Social Security Administration set the 2027 wage base.
 The calculator uses it.</td></tr>
 <tr><th>December 2026, your own date</th><td>Written notice to employees, at least one full
@@ -2063,7 +2063,7 @@ function doiHTML(r){
       + '</tbody></table></div>'
       + '<p class="note">Submit by '+esc(longDate(d.resubmit_safe))+' and a rejected form can still be fixed and resubmitted. After that, your first attempt is your only attempt.</p>';
   } else {
-    h += '<p>Contributions start 1 January 2027 either way, and your 2027 cash cost is the same. Plan for the State Plan now and apply for a private plan for 2028 when applications open in summer 2027. '+src('Private plans',S.privatePlans)+'</p>';
+    h += '<p>Contributions start 1 January 2027 either way, and your 2027 cash cost is the same. If your Declaration was accepted, you hold your contributions in escrow and must still apply for a private plan in summer 2027. If you did not file one, you are on the State Plan and can still apply once applications become available. Applications are due 1 October 2027. '+src('Private plans',S.privatePlans)+'</p>';
   }
 
   h += '<div class="flag"><b>A private plan does not save you money in 2027.</b>'
@@ -2084,14 +2084,16 @@ function doiHTML(r){
         + 'Self insurance needs 50 or more employees and you have '+r.ein_employees+' in total. '
       : '<div class="flag"><b>Self insurance may not be open to you.</b>'
         + 'It needs 50 or more employees. You have '+r.md_employees+' in Maryland and '+r.ein_employees+' in total, and we have not confirmed whether staff outside Maryland count. Check with FAMLI on (410) 525-4010. ')
-      + 'The under 50 exception needed a compliant plan already in effect by 31 July 2026, which has passed. A commercial plan through a carrier is the route open to you. '
+      + 'The under 50 exception needed a compliant plan already in effect by 31 July 2026, which has passed. '
+      + (r.ein_employees < 50 ? 'A commercial plan through a carrier is the route open to you. ' : 'If self insurance is not open to you, a commercial plan through a carrier is the route. ')
       + src('COMAR 09.42.03.05K',S.comar)+'</div>';
   }
 
-  h += disc('How we built the timings, and where they could be wrong',
+  /* The stage timings describe the Declaration of Intent work, so they show only while the window is open. */
+  if (d.window_open) h += disc('How we built the timings, and where they could be wrong',
       esc(D3) + '</p><p>Pushing the estimate down: Login.gov proofing online is usually same day, carriers have been issuing illustrative quotes since June 2026, the person signing your form does not need a Maryland producer licence, and the Insurance Administration set a 30 September 2026 filing deadline for carriers wanting to sell these plans, so agents are working this product line now.</p>'
-    + '<p>Pushing it up: a failed Login.gov check routes you to in person verification at a Post Office, agent familiarity with FAMLI varies a lot, and October and November are open enrolment season.')
-    + disc('What a private plan costs', esc(D4));
+    + '<p>Pushing it up: a failed Login.gov check routes you to in person verification at a Post Office, agent familiarity with FAMLI varies a lot, and October and November are open enrolment season.');
+  h += disc('What a private plan costs', esc(D4));
 
   return h + '</div>';
 }
