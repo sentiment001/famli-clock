@@ -955,7 +955,7 @@ two different jobs.</li>
 <li><a href="/employee-notice">The written notice to employees</a>, your date, derived
 from your payroll frequency.</li>
 <li><a href="/private-plan-declaration-of-intent">Private plans and the Declaration of
-Intent</a>, five stages, one deadline, and no saving in 2027.</li>
+Intent</a>, the 1 October 2027 application, and no saving in 2027.</li>
 <li><a href="/deadlines-2027">Every 2027 deadline</a>, the whole calendar with the
 weekend rules.</li>
 <li><a href="/registration">Employer registration</a>, required at one Maryland
@@ -2079,8 +2079,11 @@ function doiHTML(r){
     + '<p class="note">Fees are annual and approval lasts one year. '+src('COMAR 09.42.03.05F',S.comar)+'</p>';
 
   if (!d.can_self_insure){
-    h += '<div class="flag"><b>You cannot self insure.</b>'
-      + 'Self insurance needs 50 or more employees localized in Maryland and you have '+r.md_employees+'. '
+    h += (r.ein_employees < 50
+      ? '<div class="flag"><b>You cannot self insure.</b>'
+        + 'Self insurance needs 50 or more employees and you have '+r.ein_employees+' in total. '
+      : '<div class="flag"><b>Self insurance may not be open to you.</b>'
+        + 'It needs 50 or more employees. You have '+r.md_employees+' in Maryland and '+r.ein_employees+' in total, and we have not confirmed whether staff outside Maryland count. Check with FAMLI on (410) 525-4010. ')
       + 'The under 50 exception needed a compliant plan already in effect by 31 July 2026, which has passed. A commercial plan through a carrier is the route open to you. '
       + src('COMAR 09.42.03.05K',S.comar)+'</div>';
   }
@@ -2126,7 +2129,7 @@ function coverHTML(r){
     + '<table class="cv-tab"><tbody>'
     +   '<tr><td class="k">' + esc(f) + ', total per run</td><td class="v">' + money(r.per_period_total_cents) + '</td></tr>'
     +   '<tr><td class="k">Of which you fund</td><td class="v">' + money(r.per_period_employer_cents) + '</td></tr>'
-    +   (nxt ? '<tr><td class="k">Your next deadline</td><td class="v">' + esc(longDate(nxt.date)) + '</td></tr>' : '')
+    +   (nxt ? '<tr><td class="k">Your next deadline</td><td class="v">' + esc(longDate(nxt.date)) + (nxt.ontime_until && nxt.days < 0 ? ', payment on time until ' + esc(longDate(nxt.ontime_until)) : '') + '</td></tr>' : '')
     +   '<tr><td class="k">First payment due</td><td class="v">' + esc(longDate(r.q1_payment_due)) + '</td></tr>'
     + '</tbody></table>'
     + '<p class="cv-note">' + CAPW.cover + '</p>'
@@ -2228,7 +2231,7 @@ function captureHTML(r){
   return '<div class="card cap noprint"><h2>Do not miss these dates</h2>'
     + '<p class="lead2">We can email you before each one.</p>'
     + '<p class="why">'
-    + (nxt ? 'Your next date is ' + esc(longDate(nxt.date)) + ', and the one after it is weeks later. That gap is exactly how these get missed. ' : '')
+    + (nxt ? 'Your next date is ' + esc(longDate(nxt.date)) + (nxt.ontime_until && nxt.days < 0 ? ', and a payment is still on time until ' + esc(longDate(nxt.ontime_until)) : '') + ', and the one after it is weeks later. That gap is exactly how these get missed. ' : '')
     + CAPW.capture + '</p>'
     + '<div class="caprow">'
     + '<input type="email" id="capEmail" placeholder="you@company.com" autocomplete="email" inputmode="email">'

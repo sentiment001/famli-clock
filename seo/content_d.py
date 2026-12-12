@@ -28,11 +28,8 @@ register. %(src_sole)s One employee who is not the owner ends that.</p>
 <h2>There is no registration deadline, and that is the problem</h2>
 <p>Registration is open and carries no stated deadline. It is therefore the easiest thing on
 the whole calendar to leave until later, and it is the one thing that blocks everything else:
-the Declaration of Intent, the quarterly wage report, the contribution payment, all of it runs
-through the FAMLI account.</p>
-<p>Two of the five Declaration of Intent stages are registration and the Login.gov identity
-check that precedes it. An employer that starts registering in November has already lost the
-private plan window.</p>
+the quarterly wage report, the contribution payment, all of it runs through the FAMLI
+account.</p>
 
 <h2>What you need in front of you</h2>
 <div class="tblwrap">
@@ -65,9 +62,9 @@ multi-day one.</p>
 <h2>Register first, then everything else</h2>
 <ol>
 <li><b>Register.</b> Open now, no deadline, blocks everything.</li>
-<li><b>Decide on a private plan, if you want one.</b> The Declaration of Intent closes 15
-November 2026. See <a href="/private-plan-declaration-of-intent">the Declaration of
-Intent</a>.</li>
+<li><b>Decide on a private plan, if you want one.</b> The Declaration of Intent window closed
+on 15 November 2026, and private plan applications are due 1 October 2027. See
+<a href="/private-plan-declaration-of-intent">private plans</a>.</li>
 <li><b>Send the written notice.</b> At least one full pay period before your first 2027
 withholding. See <a href="/employee-notice">the employee notice</a>.</li>
 <li><b>Start withholding</b> on wages paid from 1 January 2027.</li>
@@ -79,9 +76,8 @@ withholding. See <a href="/employee-notice">the employee notice</a>.</li>
 <ul>
 <li><b>It does not set your rate.</b> Your band comes from your headcount under the EIN,
 recalculated quarterly in 2027. See <a href="/small-employer">employers under 15 staff</a>.</li>
-<li><b>It does not file your Declaration of Intent.</b> Registration is stage three of five.
-The consultation with a licensed Maryland insurance agent, and the signed form that comes out
-of it, still have to happen.</li>
+<li><b>It does not apply for a private plan.</b> That is a separate application, due 1
+October 2027.</li>
 </ul>
 """ % {
         "src_reg": src("Maryland Department of Labor, employer registration", S["registration"]),
@@ -148,8 +144,8 @@ of it, still have to happen.</li>
         cta_bullets=[
             "<b>Registration data you only assemble once.</b> EIN, NAICS, resident agent, Authorized "
             "Officer. The same fields come back for every state program you are about to join.",
-            "<b>The critical path after registration.</b> Declaration of Intent, notice date, first "
-            "withholding, first payment. Four dates, three of which move with your payroll calendar.",
+            "<b>The calendar after registration.</b> Quarterly reports and payments, and the private "
+            "plan application if you want one.",
             "<b>The rest of the compliance calendar too.</b> FAMLI is one line on a list you keep by "
             "hand. The same build watches the others and tells you when one moves.",
         ],

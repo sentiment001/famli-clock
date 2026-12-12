@@ -355,14 +355,18 @@ def main():
     check("F2 private plan page: no unsupported escrow date or overstated DOI duty",
           "approved before 1 January 2028" not in pp and "had to tell" not in pp)
     # F2, site wide: nothing still presents the closed 15 November 2026 window as open.
-    stale = ["window closes 15 November", "Closes 15 November 2026",
-             "the 15 November private plan deadline", "Declaration of Intent still fits",
-             "before 13 November 2026", "When is the Maryland FAMLI Declaration of Intent due?",
-             "whether the time still fits", "approved before 1 January 2028"]
+    stale = ["window closes 15 november", "closes 15 november 2026",
+             "the 15 november private plan deadline", "declaration of intent still fits",
+             "before 13 november 2026", "when is the maryland famli declaration of intent due?",
+             "whether the time still fits", "approved before 1 january 2028",
+             "five declaration of intent stages", "stage three of five", "five stages, one deadline",
+             "declaration of intent closes"]
     with open(os.path.join(d, "llms.txt")) as f_:
         llms_now = f_.read()
+    def _norm(t_):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t_)).lower()
     hits = [(p_, s_) for p_, h_ in list(pages.items()) + [("llms.txt", llms_now)]
-            for s_ in stale if s_ in h_]
+            for s_ in stale if s_ in _norm(h_)]
     check("F2 no page or llms.txt presents the closed DOI window as open", not hits, str(hits[:4]))
     # F3: the paid family leave guide's to-do heading must stay true after 1 January.
     mpfl = pages.get("/maryland-paid-family-leave", "")

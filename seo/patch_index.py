@@ -250,7 +250,7 @@ two different jobs.</li>
 <li><a href="/employee-notice">The written notice to employees</a>, your date, derived
 from your payroll frequency.</li>
 <li><a href="/private-plan-declaration-of-intent">Private plans and the Declaration of
-Intent</a>, five stages, one deadline, and no saving in 2027.</li>
+Intent</a>, the 1 October 2027 application, and no saving in 2027.</li>
 <li><a href="/deadlines-2027">Every 2027 deadline</a>, the whole calendar with the
 weekend rules.</li>
 <li><a href="/registration">Employer registration</a>, required at one Maryland

@@ -633,6 +633,20 @@ check('F2 ticked private plan: no unsupported 1 Jan 2028 escrow date', t2c.index
 var w3p = load('?d=2026-12-30&md=25&ein=25&pay=1750000&freq=biweekly&fp=2027-01-08');
 var l3p = w3p.document.querySelector('.lead').textContent;
 check('F3 passed exact notice date still shows the day count', l3p.indexOf('6 days ago') !== -1 && l3p.indexOf('our safe default') === -1, l3p.slice(0, 160));
+/* F4: cover and email box carry the on-time note while Q2 is still payable */
+check('F4 cover shows Q2 with its on-time day on 1 Aug 2027',
+  w5e.document.querySelector('.cover').textContent.indexOf('payment on time until Mon 2 Aug 2027') !== -1);
+check('F4 email box shows Q2 with its on-time day on 1 Aug 2027',
+  w5e.document.querySelector('.cap').textContent.indexOf('still on time until Mon 2 Aug 2027') !== -1);
+/* F2: the self-insurance flag matches COMAR 09.42.03.05K(1), no "localized in Maryland" */
+var wsi = load('?d=2026-12-12');
+var tsi = fill(wsi, { md: 30, ein: 60, pay: 2000000, priv: true });
+check('F2 self-insurance: 30 in Maryland, 60 in total reads "may not be open", not a flat no',
+  tsi.indexOf('Self insurance may not be open to you.') !== -1 && tsi.indexOf('localized in Maryland') === -1);
+var wsi2 = load('?d=2026-12-12');
+var tsi2 = fill(wsi2, { md: 20, ein: 20, pay: 1200000, priv: true });
+check('F2 self-insurance: 20 in total still reads "You cannot self insure"',
+  tsi2.indexOf('You cannot self insure.') !== -1 && tsi2.indexOf('you have 20 in total') !== -1);
 var w4 = load('?d=2027-01-15');
 check('F4 P4 dates list is unchanged (no Q2 row yet)', fill(w4, { md: 25, ein: 25, pay: 1750000 }).indexOf('Q2 report and payment') === -1);
 

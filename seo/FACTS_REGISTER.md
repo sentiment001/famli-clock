@@ -436,7 +436,7 @@ and "It is not set in law" (R11 is the rule it stands in for). It is never calle
 | R13 | A Declaration was required to keep 2027 contributions in escrow rather than remit them; it was not the application (F2 "What the Declaration of Intent was"; payroll providers row) | "were required to submit a Declaration of Intent (DOI)"; "you must hold all contributions in an escrow account" | https://paidleave.maryland.gov/employers/understand-your-plan/ |
 | R14 | If the plan is not approved by the date the Secretary announces, the escrow goes to the State with interest and penalties (F2 page, calculator expiry row, deadlines-2027 row). Replaces the unsupported "approved before 1 January 2028" wording | COMAR 09.42.03.10A(1)(h): "not approved for an EPIP before the date announced by the Secretary"; "any interest and penalties for late payment"; A(1)(i) escrow "shall be used to remit payment" | https://regs.maryland.gov/us/md/exec/comar/09.42.03.10 |
 | R15 | Carriers may charge an employer more than the State Plan (kept, re-read) | "Private plans can charge employers more than the State Plan rate." | https://paidleave.maryland.gov/employers/understand-your-plan/ |
-| R16 | A private plan cannot withhold more from employees than the State Plan's employee rate, 0.45% in 2027 (kept; now cited to the Department) | "You cannot withhold more than the employee contribution rate under the State Plan" | same |
+| R16 | A private plan cannot withhold more from employees than the State Plan's employee rate, 0.45% in 2027 (kept; now cited to the Department) | "you cannot withhold more from your employees than they would pay" (general section; the full sentence ends "under the State Plan") | same |
 | R17 | The application fee is annual and approval lasts one year (kept, re-read) | "will need to pay an annual application fee"; COMAR 09.42.03.05H approval "expires 1 year after the effective date" | same; https://regs.maryland.gov/us/md/exec/comar/09.42.03.05 |
 | R18 | Self-insurance needs 50 or more employees (F2 page and FAQ; "localized in Maryland" dropped, it belongs to the commercial fee rule) | COMAR 09.42.03.05K(1): "Any employer with 50 or more employees may apply for a self-insured EPIP." | https://regs.maryland.gov/us/md/exec/comar/09.42.03.05 |
 
@@ -457,10 +457,15 @@ names the consultation form or the April 2026 private plan FAQ, which the page n
 - A fixed "approved before 1 January 2028" date. COMAR ties it to a date the Secretary
   announces, which no source read today gives (R14).
 
-**Fixed in this branch after the independent check:** stale 15 November wording on the
-homepage (og and twitter descriptions, WebApplication description and featureList, JSON-LD
-FAQ, the "what this tool does not do" card), `/registration`, `/payroll-providers` and
-`llms.txt`; the calculator's "The window is open now" note once the window has closed.
+**Fixed in this branch after the independent check:** stale 15 November and five-stage
+wording on the homepage (og and twitter descriptions, WebApplication description and
+featureList, JSON-LD FAQ, the "what this tool does not do" card, the private plan link
+line), `/registration` (body, to-do list, "does not do" list, call-to-action, related link),
+`/payroll-providers` and `llms.txt`; the calculator's "The window is open now" note once the
+window has closed; the calculator's self-insurance flag no longer says "localized in
+Maryland" (R18) and, where Maryland staff are under 50 but total staff are 50 or more, says
+it may not be open and to check with FAMLI, because we have not confirmed whether staff
+outside Maryland count.
 
 **Open, for the facts re-check (Chat 8), not changed here:**
 - COMAR 09.42.02.05D says "at least 1 pay period"; older site copy says "one full pay period".
