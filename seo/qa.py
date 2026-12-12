@@ -340,6 +340,23 @@ def main():
         check("wage base page prints the %s maximum %s" % (label, money(cents)),
               money(cents) in wb)
 
+    # ------------------------------------------- 2027 rollover (12 December 2026)
+    # F2: the private plan page must not sell the closed 15 November 2026 window as
+    # current. It carries a dated closed line and the 1 October 2027 application date
+    # (MD Labor, Understand Your Plan, read 12 December 2026).
+    pp = pages.get("/private-plan-declaration-of-intent", "")
+    ppt = re.search(r"<title>(.*?)</title>", pp, re.S)
+    check("F2 private plan page: title no longer leads with the 15 November deadline",
+          bool(ppt) and "15 November" not in ppt.group(1))
+    check("F2 private plan page: dated line says the window has closed",
+          "Updated 12 December 2026" in pp and "has closed" in pp)
+    check("F2 private plan page: names the 1 October 2027 application date",
+          "1 October 2027" in pp)
+    # F3: the paid family leave guide's to-do heading must stay true after 1 January.
+    mpfl = pages.get("/maryland-paid-family-leave", "")
+    check("F3 paid family leave guide: no 'before January' heading or summary",
+          "before January" not in mpfl)
+
     print("\n%d checks, %d failed" % (CHECKS[0], len(FAILURES)))
     if FAILURES:
         for f_ in FAILURES:

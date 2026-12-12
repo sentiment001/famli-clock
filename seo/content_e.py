@@ -75,7 +75,7 @@ a serious illness. %(src_q15)s The two laws count employees differently too, whi
 <caption>Maryland paid family leave, the employer calendar</caption>
 <thead><tr><th>When</th><th>What happens</th></tr></thead>
 <tbody>
-<tr><th>15 November 2026</th><td>The private plan Declaration of Intent window closes. It opened 1
+<tr><th>15 November 2026</th><td>The private plan Declaration of Intent window closed. It opened 1
 September. The date is set by the Secretary of Labor, not by statute.</td></tr>
 <tr><th>One pay period before your first deduction</th><td>Written notice to employees that
 deductions are starting. The date depends on your payroll calendar.</td></tr>
@@ -124,13 +124,13 @@ page</a>.</p>
 <p>Only work done in Maryland counts. Someone who lives in Pennsylvania and works in Baltimore
 is covered. Someone who lives in Maryland and works full time in Virginia is not. %(src_q53)s</p>
 
-<h2>What to do before January</h2>
+<h2>What employers need to do</h2>
 <ol>
 <li>Register with the FAMLI Division. Every employer with at least one Maryland employee has
 to, whatever its size. %(src_reg)s Here is <a href="/registration">what you need to
 register</a>.</li>
-<li>Decide about a private plan. The Declaration of Intent closes 15 November 2026. Once that
-date passes, the next step is a private plan application, due 1 October 2027. A private plan
+<li>Decide about a private plan. The Declaration of Intent window closed on 15 November 2026,
+so the next step is a private plan application, due 1 October 2027. A private plan
 won't lower your 2027 cost, because the same contributions go into escrow instead. More on
 <a href="/private-plan-declaration-of-intent">the Declaration of Intent page</a>.</li>
 <li>Decide whether to withhold. A skipped deduction can't come out of a later paycheck. The one
@@ -202,7 +202,7 @@ questions can call FAMLI Customer Care on (410) 525-4010.</div>
                      "2027 at 0.9%, benefits from Jan 2028, small employer rules and what to do "
                      "now."),
         og_desc=("Maryland paid family leave, also called FAMLI: who pays, when it starts, what "
-                 "small employers owe, and the five things to do before January 2027."),
+                 "small employers owe, and the five things employers need to do."),
         h1="Maryland paid family leave (FAMLI): the employer guide",
         lede=("Maryland paid family leave is the state's <b>FAMLI</b> program. Employers pay in "
               "on wages paid from <b>1 January 2027</b>, at 0.9 percent split between employer "

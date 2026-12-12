@@ -12,54 +12,26 @@ def build(ex):
 
     # ======================================= /private-plan-declaration-of-intent
     body = """
-<h2>What the Declaration of Intent is</h2>
-<p>An employer that wants to meet its FAMLI obligation through a private plan rather than the
-State Plan has to tell the Maryland Department of Labor first, during a window that opened on
-Tuesday 1 September 2026 and closes on Sunday 15 November 2026. %(src_pp)s That notice is the
-Declaration of Intent.</p>
-<p>The Declaration is not the application. It is the statement that you intend to apply, and
-it is what keeps the door open. The private plan application itself comes later: applications
-open in summer 2027 and are due 1 October 2027.</p>
-<p><b>15 November 2026 is a Sunday.</b> Nobody is on the phone at FAMLI Customer Care that day,
-and a portal problem on the Saturday has nowhere to go. The last business day before the close
-is <b>Friday 13 November 2026</b>, and that is the date the calculator plans to. Treat the 15th
-as the legal fact and the 13th as the operational one.</p>
+<p class="note"><b>Updated 12 December 2026.</b> The Declaration of Intent window ran from
+1 September to 15 November 2026, and it has closed. %(src_pp)s This page now covers the next
+step, the private plan application.</p>
 
-<h2>It is five stages, not a form</h2>
-<p>The submission itself takes minutes. Everything in front of it does not.</p>
-<ol>
-<li>Designate an Authorized Officer and gather the EIN, NAICS code and resident agent
-details.</li>
-<li>The Authorized Officer clears Login.gov identity verification, which needs a Social
-Security number and a driver's licence or state ID.</li>
-<li>Register the employer in the FAMLI portal.</li>
-<li>Find a licensed Maryland insurance agent and get a consultation booked.</li>
-<li>Hold the consultation and get the signed <a href="%(consult)s" target="_blank"
-rel="noopener">Proof of Private Plan Consultation</a> form back.</li>
-</ol>
-<p>Then upload the signed form in the FAMLI account and attest. %(src_pp2)s</p>
-<p>In our planning estimates the agent consultation is the long pole: roughly 15 business days
-typically, and up to 25 if the agent is unfamiliar with the product. A cold start is a
-multi-week project, not an afternoon. Those durations are ours, not the Department's, and are
-marked as estimates wherever the calculator shows them. The only stage duration that is set by
-regulation is the decision itself.</p>
+<h2>The private plan application</h2>
+<p>Applications become available in summer 2027 and are due <b>1 October 2027</b>. %(src_pp)s</p>
+<p>An accepted Declaration of Intent is not the application. The Department says employers
+with an accepted Declaration must still apply in summer 2027. If you missed the window, you can
+still apply once applications become available. %(src_pp)s</p>
+<p>If you registered but did not submit a Declaration, you are on the State Plan and you remit
+contributions to the State from April 2027. %(src_pp)s</p>
 
-<h2>The decision clock</h2>
-<p>FAMLI has <b>15 business days</b> from submittal to approve or deny. %(src_310A2)s That
-clock is the reason the calculator treats <b>Wednesday 21 October 2026</b> as the
-submit-early-enough-to-survive-a-rejection date: 15 business days before the deadline. Submit
-after that and your first attempt is effectively your only attempt.</p>
-<p>An approved Declaration takes effect on the first day of the next quarter, so a December
-approval still starts on 1 January 2027. %(src_310A3)s</p>
-<p class="note">Two things this page leans on that no primary source states outright: that a
-rejected Declaration can be corrected and resubmitted before 15 November, and that the 15
-business days start the business day after submittal. Both are reasonable readings and both
-are how the calculator models it. Neither is written down by the Department. If either matters
-to your plan, get it confirmed on (410) 525-4010 before you rely on it.</p>
+<h2>What the Declaration of Intent was</h2>
+<p>An employer that wanted a private plan had to tell the Maryland Department of Labor first,
+during the 2026 window. That notice was the Declaration of Intent. It was not the
+application itself, which comes in summer 2027. %(src_pp)s</p>
 
 <h2>A private plan does not save you money in 2027</h2>
 <p>This is the sentence most employers have not heard, and it changes the decision.</p>
-<p>If your Declaration is accepted you still collect the same contributions from 1 January
+<p>If your Declaration was accepted you still collect the same contributions from 1 January
 2027. You hold them in escrow instead of remitting them to the State. The cash cost is
 identical; only the destination changes. %(src_310A1d)s</p>
 <p>A 25-person employer on a $1.75m Maryland payroll collects %(e5_total)s during 2027 either
@@ -97,20 +69,16 @@ exception for smaller employers, but it needed a FAMLI-compliant plan already in
 employees and did not already have a compliant plan in place by the end of July, a commercial
 plan through a carrier is the route open to you.</p>
 
-<h2>If you miss 15 November 2026</h2>
+<h2>If you missed 15 November 2026</h2>
 <p>Nothing breaks. You are on the State Plan for 2027, your contributions start on 1 January
-2027 exactly as they would have anyway, and your 2027 cash cost is unchanged. You apply for a
-private plan for 2028 when applications open in summer 2027.</p>
+2027 exactly as they would have anyway, and your 2027 cash cost is unchanged. You can still
+apply for a private plan when applications become available in summer 2027.</p>
 <p>The thing you lose is a year of holding your own money and a year of setting your own plan
 terms. For most employers under 50 staff that is not the emergency it sounds like. For an
 employer that was going to buy a carrier plan regardless, it is a real cost of a missed
 deadline.</p>
 """ % {
         "src_pp": src("Maryland Department of Labor, private plans", S["privatePlans"]),
-        "src_pp2": src("Private plan FAQs", S["privateFaq"]),
-        "consult": S["consultForm"],
-        "src_310A2": src("COMAR 09.42.03.10A(2)", S["comar"]),
-        "src_310A3": src("COMAR 09.42.03.10A(3)", S["comar"]),
         "src_310A1d": src("COMAR 09.42.03.10A(1)(d)", S["comar"]),
         "src_305F": src("COMAR 09.42.03.05F", S["comar"]),
         "src_305K": src("COMAR 09.42.03.05K", S["comar"]),
@@ -119,30 +87,26 @@ deadline.</p>
 
     pages.append(dict(
         path="/private-plan-declaration-of-intent",
-        title="Maryland FAMLI Private Plan: The Declaration of Intent and the 15 November Deadline",
-        description=("Maryland employers intending to use a private FAMLI plan must file a "
-                     "Declaration of Intent between 1 September and 15 November 2026. What it "
-                     "takes, how long each stage runs, and why it does not cut your 2027 cost."),
-        og_desc=("The Declaration of Intent window runs 1 September to 15 November 2026. It is five "
-                 "stages, not a form, and an approved private plan does not reduce your 2027 cash "
-                 "cost."),
-        h1="Maryland FAMLI private plans and the Declaration of Intent",
-        lede=("An employer intending to meet Maryland FAMLI through a private plan must submit a "
-              "<b>Declaration of Intent between 1 September and 15 November 2026</b>. The 15th is "
-              "a Sunday, so Friday 13 November is the practical deadline, and the work behind the "
-              "submission takes weeks, not hours."),
-        breadcrumb_name="Private plan and Declaration of Intent",
-        tool_text=("Tell the calculator how far you have already got and it works out whether the "
-                   "remaining stages still fit before 13 November, at three different paces."),
+        title="Maryland FAMLI Private Plan Application: Due 1 October 2027",
+        description=("The Maryland FAMLI Declaration of Intent window closed on 15 November 2026. "
+                     "Private plan applications become available in summer 2027 and are due 1 "
+                     "October 2027. What that means for your 2027 cost."),
+        og_desc=("The Declaration of Intent window has closed. Private plan applications are due 1 "
+                 "October 2027, and an approved private plan does not reduce your 2027 cash cost."),
+        h1="Maryland FAMLI private plans: the 1 October 2027 application",
+        lede=("Maryland FAMLI private plan applications are due <b>1 October 2027</b> and "
+              "become available in summer 2027. If you missed the Declaration of Intent window, "
+              "you can still apply."),
+        breadcrumb_name="Private plan application",
+        tool_text=("The calculator works out your 2027 contributions and the FAMLI dates that apply "
+                   "to you. Tick the private plan box and it adds the private plan dates."),
         body=body,
         faq=[
-            ("When is the Maryland FAMLI Declaration of Intent due?",
-             "Between 1 September and 15 November 2026 for a private plan covering 2027. 15 "
-             "November 2026 is a Sunday, so Friday 13 November is the last business day before the "
-             "close and the practical deadline.",
-             "Between <b>1 September and 15 November 2026</b> for a private plan covering 2027. The "
-             "15th is a Sunday, so Friday 13 November is the last business day and the practical "
-             "deadline."),
+            ("When is the Maryland FAMLI private plan application due?",
+             "1 October 2027. Applications become available in summer 2027. The Declaration of "
+             "Intent window ran from 1 September to 15 November 2026 and has closed.",
+             "<b>1 October 2027</b>. Applications become available in summer 2027. The Declaration "
+             "of Intent window ran from 1 September to 15 November 2026 and has closed."),
             ("Does a private FAMLI plan save money in 2027?",
              "No. If the Declaration is accepted the employer still collects the same contributions "
              "from 1 January 2027 and holds them in escrow instead of remitting them to the State. "
@@ -150,12 +114,12 @@ deadline.</p>
              "No. You still collect the same contributions from 1 January 2027 and hold them in "
              "<b>escrow</b> instead of remitting them. The cash cost is identical; only the "
              "destination changes."),
-            ("How long does FAMLI take to decide on a Declaration of Intent?",
-             "15 business days from submittal, set by regulation. Submitting 15 business days "
-             "before the deadline, which is 21 October 2026, leaves room to correct and resubmit "
-             "if the first attempt is rejected.",
-             "<b>15 business days</b> from submittal, set by regulation. Submitting by 21 October "
-             "2026 leaves room to correct and resubmit if the first attempt is rejected."),
+            ("Does an accepted Declaration of Intent mean my private plan is approved?",
+             "No. The Declaration was not the application. Employers with an accepted Declaration "
+             "must still apply for a private plan in summer 2027, and applications are due 1 "
+             "October 2027.",
+             "No. The Declaration was not the application. Employers with an accepted Declaration "
+             "must still apply in summer 2027, and applications are due <b>1 October 2027</b>."),
             ("Can a small Maryland employer self-insure its FAMLI plan?",
              "Self-insurance requires 50 or more employees localized in Maryland. An exception for "
              "smaller employers required a FAMLI-compliant plan already in effect by 31 July 2026, "
@@ -163,13 +127,13 @@ deadline.</p>
              "Only with 50 or more employees localized in Maryland. The exception for smaller "
              "employers needed a compliant plan already in effect by <b>31 July 2026</b>, which has "
              "passed. A carrier plan is the remaining route."),
-            ("What happens if I miss the 15 November 2026 Declaration of Intent deadline?",
+            ("What happens if I missed the 15 November 2026 Declaration of Intent deadline?",
              "You are on the State Plan for 2027. Contributions start 1 January 2027 either way and "
-             "the 2027 cash cost is unchanged. You apply for a private plan for 2028 when "
-             "applications open in summer 2027, due 1 October 2027.",
+             "the 2027 cash cost is unchanged. You can still apply for a private plan when "
+             "applications become available in summer 2027. They are due 1 October 2027.",
              "You are on the State Plan for 2027. Contributions start 1 January 2027 either way and "
-             "your 2027 cash cost is unchanged. You apply for 2028 when applications open in summer "
-             "2027, due 1 October 2027."),
+             "your 2027 cash cost is unchanged. You can still apply when applications become "
+             "available in summer 2027. They are due 1 October 2027."),
         ],
         sources=[
             ("Maryland Department of Labor, Understand Your Plan", S["privatePlans"]),
@@ -181,14 +145,14 @@ deadline.</p>
             ("/deadlines-2027", "Every 2027 deadline",
              "where the Declaration sits in the wider calendar"),
             ("/registration", "Registration",
-             "stage three of five, and nothing moves until it is done"),
+             "nothing else moves until it is done"),
             ("/contribution-rate-2027", "The 2027 rate",
              "the amount you escrow is the amount you would have remitted"),
         ],
         cta_intro="What a 30 minute call with our AI engineers does for you:",
         cta_bullets=[
-            "<b>A real critical path, not a deadline.</b> Five stages, three of them outside your "
-            "control, with one hard date at the end. We map it against your actual start point.",
+            "<b>The application, planned backwards.</b> Applications are due 1 October 2027. We "
+            "map the steps against where you are now.",
             "<b>Escrow you can actually account for.</b> An approved plan means holding contributions "
             "rather than remitting them, every pay period, reconciled every quarter.",
             "<b>The rest of the calendar, not just this deadline.</b> The Declaration expires 31 "

@@ -567,6 +567,47 @@ fill(w22, { md: 8, ein: 8, pay: 480000 });
 check('cover falls back gracefully with no business name',
   w22.document.querySelector('.cover').textContent.indexOf('8 employee Maryland employer') !== -1);
 
+/* ---- 2027 rollover (12 Dec 2026) ---- */
+out.push('--- 2027 rollover ---');
+/* F3: once withholding has started (P4, P5) the notice date box and its safe default line are gone */
+['2027-01-15', '2027-06-01'].forEach(function (d) {
+  var wr = load('?d=' + d);
+  var t = fill(wr, { md: 25, ein: 25, pay: 1750000 });
+  check('F3 ' + d + ': no "Want your exact notice date?" box',
+    t.indexOf('Want your exact notice date?') === -1 && !wr.document.getElementById('fp'));
+  check('F3 ' + d + ': no "Showing the safe default" line', t.indexOf('Showing the safe default') === -1);
+  check('F3 ' + d + ': no pointer to the removed box in the dates list', t.indexOf('Add your first 2027 pay date above') === -1);
+  check('F3 ' + d + ': no page errors', wr.__errors.length === 0, wr.__errors.join('; '));
+});
+/* F3: the box is still there in P3, and a shared link's pay date still works in P4 */
+var wr3 = load('?d=2026-12-12');
+var t3 = fill(wr3, { md: 25, ein: 25, pay: 1750000 });
+check('F3 P3 still offers the notice date box', !!wr3.document.getElementById('fp'));
+var lead3 = wr3.document.querySelector('.lead').textContent;
+check('F3 P3 passed safe default reads as our safe default, not "days ago"',
+  lead3.indexOf('our safe default') !== -1 && lead3.indexOf('days ago') === -1, lead3.slice(0, 200));
+check('F3 P3 passed safe default says it is not set in law', lead3.indexOf('It is not set in law.') !== -1);
+var wr3x = load('?d=2026-12-12&md=25&ein=25&pay=1750000&freq=biweekly&fp=2027-01-08');
+var lead3x = wr3x.document.querySelector('.lead');
+check('F3 P3 exact notice date keeps the real day count', !!lead3x && lead3x.textContent.indexOf('our safe default') === -1);
+/* F4: P5 lists the Q2 to Q4 reports and the private plan application, and the next move follows them */
+var w5 = load('?d=2027-05-01');
+var t5 = fill(w5, { md: 25, ein: 25, pay: 1750000 });
+['Q2 report and payment', 'Q3 report and payment', 'Q4 report and payment', 'Private plan application due'].forEach(function (lb) {
+  check('F4 P5 dates list shows "' + lb + '"', t5.indexOf(lb) !== -1);
+});
+var w5b = load('?d=2027-07-03');
+fill(w5b, { md: 25, ein: 25, pay: 1750000 });
+var lead5 = w5b.document.querySelector('.lead').textContent;
+check('F4 after 2 Jul 2027 the next move is the Q2 report, not benefits',
+  lead5.indexOf('Q2 report and payment') !== -1 && lead5.indexOf('Benefits begin') === -1, lead5.slice(0, 160));
+var w5c = load('?d=2027-08-02');
+fill(w5c, { md: 25, ein: 25, pay: 1750000 });
+check('F4 the optional private plan row is never the next move',
+  w5c.document.querySelector('.lead').textContent.indexOf('Q3 report and payment') !== -1);
+var w4 = load('?d=2027-01-15');
+check('F4 P4 dates list is unchanged (no Q2 row yet)', fill(w4, { md: 25, ein: 25, pay: 1750000 }).indexOf('Q2 report and payment') === -1);
+
 console.log(out.join('\n'));
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

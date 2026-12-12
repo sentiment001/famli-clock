@@ -1064,6 +1064,11 @@ and a dedicated engineer fixes it within 6 hours.</p></div>
     contributions_start: '2027-01-01',
     safe_notice_date: '2026-12-01',
     q1_payment_due: '2027-04-30',
+    /* COMAR 09.42.02.08E: due the last day of the month after each quarter. A payment
+       received the next business day after a weekend or holiday due date is timely. */
+    q2_payment_due: '2027-07-31',
+    q3_payment_due: '2027-10-31',
+    q4_payment_due: '2028-01-31',
     july_notice_nominal: '2027-07-03',
     benefits_begin: '2028-01-03',
     epip_application_due: '2027-10-01',
@@ -1372,10 +1377,13 @@ and a dedicated engineer fixes it within 6 hours.</p></div>
       add('Submit your Declaration of Intent', CONFIG.doi_deadline, doiNote);
       add('Submit early enough to survive a rejection', CONFIG.doi_resubmit_safe, 'Fifteen business days before the deadline. After this, your first attempt is your only attempt.');
     }
+    var noticeBoxGone = r.phase === 'P4_live' || r.phase === 'P5_steady';
     add('Written notice to employees', r.notice.notice_by,
         r.notice.mode === 'exact'
           ? 'One full pay period before your first 2027 pay date.'
-          : 'Safe for every pay frequency. Add your first 2027 pay date above for your exact date.');
+          : (noticeBoxGone
+              ? 'Safe for every pay frequency.'
+              : 'Safe for every pay frequency. Add your first 2027 pay date above for your exact date.'));
     add('Start withholding', CONFIG.contributions_start, 'Contributions begin on wages paid from this date.');
     /* The late payment line sits here rather than on the First payment card. Measured
        in Chromium: that card ends 11.1mm above the running footer on sheet 3 and a
@@ -1388,6 +1396,18 @@ and a dedicated engineer fixes it within 6 hours.</p></div>
     if (r.doi) {
       add('EPIP application due', CONFIG.epip_application_due, 'Applications open in summer 2027.');
       add('All Declarations of Intent expire', CONFIG.doi_expiry, 'Your plan must be approved before 1 Jan 2028 or the escrow is remitted with interest.');
+    }
+    if (r.phase === 'P5_steady') {
+      add('Q2 report and payment', CONFIG.q2_payment_due,
+        'Covers April to June wages. 31 July 2027 is a Saturday, so a payment received Monday 2 August is still on time (COMAR 09.42.02.08E).');
+      add('Q3 report and payment', CONFIG.q3_payment_due,
+        'Covers July to September wages. 31 October 2027 is a Sunday, so a payment received Monday 1 November is still on time (COMAR 09.42.02.08E).');
+      add('Q4 report and payment', CONFIG.q4_payment_due, 'Covers October to December 2027 wages.');
+      if (!r.doi) {
+        add('Private plan application due', CONFIG.epip_application_due,
+          'Optional. Only if you want a private plan instead of the State Plan. Applications become available in summer 2027.');
+        rows[rows.length - 1].optional = true;
+      }
     }
     add('Benefits begin', CONFIG.benefits_begin, 'Employees can start claiming.');
 
@@ -1737,6 +1757,11 @@ function lead(r){
       date:C.doi_deadline,
       why:'The state closes the window on Sunday 15 November 2026. We count to Friday 13 November because it is the last business day before it, and FAMLI customer care is shut at the weekend, so there is nobody to call if the portal rejects you. Behind that date sits about '+d.totals_remaining.typical+' business days of work at normal pace.' };
   }
+  if (p==='P3_notice' && r.notice.mode==='safe_default' && F.toDay(r.notice.notice_by) < F.toDay(TODAY)){
+    return { eyebrow:'Your next move', task:'Put your withholding notice to employees in writing.',
+      date:r.notice.notice_by, whenNote:'our safe default',
+      why:'This is our safe default, a date that works at every pay frequency. It is not set in law. Your own deadline falls one pay period before your first 2027 withholding, so it may still be ahead. Add your first 2027 pay date below and we will work it out. The contribution rules set no penalty for a late notice, but any pay period you do not deduct is yours to pay, and you cannot take it back from a later paycheck. The Division has not published a template, so you are writing it yourself.' };
+  }
   if (p==='P3_notice'){
     return { eyebrow:'Your next move', task:'Put your withholding notice to employees in writing.',
       date:r.notice.notice_by,
@@ -1748,7 +1773,7 @@ function lead(r){
       why:'Q1 covers wages paid from 1 January. Your estimated payment is '+money(r.q1_payment_cents)+'.' };
   }
   if (p==='P5_steady'){
-    var nxt = r.dates.filter(function(x){ return x.date && !x.passed; })[0];
+    var nxt = r.dates.filter(function(x){ return x.date && !x.passed && !x.optional; })[0];
     return { eyebrow:'Your next move', task: nxt ? nxt.label : 'Keep filing quarterly.',
       date: nxt ? nxt.date : C.q1_payment_due,
       why:'Reports and payments are quarterly from here. The six month pre benefit notice is a separate obligation and it is easy to miss.' };
@@ -1782,7 +1807,7 @@ function render(r){
   var L = lead(r), ld = F.toDay(L.date) - F.toDay(TODAY);
   add('<div class="lead"><div class="eyebrow">'+esc(L.eyebrow)+'</div>'
     + '<div class="task">'+esc(L.task)+'</div>'
-    + '<div class="when">'+esc(longDate(L.date))+' <span class="days">&middot; '+esc(daysWord(ld))+'</span></div>'
+    + '<div class="when">'+esc(longDate(L.date))+' <span class="days">&middot; '+esc(L.whenNote || daysWord(ld))+'</span></div>'
     + '<div class="why">'+L.why+'</div></div>');
 
   /* ---- in scope ---- */
@@ -1879,7 +1904,7 @@ function render(r){
   add(refineHTML(r));
 
   /* ---- dates ---- */
-  var firstFuture = r.dates.filter(function(x){ return x.date && !x.passed; })[0];
+  var firstFuture = r.dates.filter(function(x){ return x.date && !x.passed && !x.optional; })[0];
   add('<div class="card datescard'+(r.doi?' startsheet':'')+'"><h2>Your dates</h2><ul class="dates">'
     + r.dates.map(function(x){
         var cls = x.passed ? 'gone' : (firstFuture && x.date===firstFuture.date ? 'next' : '');
@@ -1893,6 +1918,7 @@ function render(r){
     + 'Sources: '+src('LE 8.3-801',S.notices)+' '
     + src('COMAR 09.42.02.09',S.comar)+' '
     + src('LE 8.3-903',S.penalties)
+    + (r.phase==='P5_steady' ? ' '+src('COMAR 09.42.02.08',S.comar) : '')
     + (r.doi ? ' '+src('COMAR 09.42.03.10',S.comar) : '')
     + '</p></div>');
 
@@ -1937,7 +1963,8 @@ function refineHTML(r){
       + ' than the even wages estimate.</div>';
   }
 
-  /* R2 */
+  /* R2. Gone once withholding has started (P4, P5): the notice it dates is behind you. */
+  if (r.phase!=='P4_live' && r.phase!=='P5_steady'){
   h += '<div class="field" style="margin-top:1.3rem"><label for="fp">Want your exact notice date?</label>'
     + '<div class="hint">The law says you must tell employees in writing at least one full pay period before you start withholding. '
     + 'That date depends on your own pay calendar, so we have shown the date that is safe for everyone. '
@@ -1949,6 +1976,7 @@ function refineHTML(r){
       ? '<b>Your date.</b> Notice by <b>'+esc(longDate(r.notice.notice_by))+'</b>, one full pay period before your first 2027 pay date of '+esc(longDate(r.notice.first_pay))+'. This replaces the safe default of '+esc(longDate(F.CONFIG.safe_notice_date))+'.'
       : '<b>Showing the safe default.</b> Notice by <b>'+esc(longDate(r.notice.notice_by))+'</b>, which works at every pay frequency. Add your first 2027 pay date above for your own, which is usually later.')
     + '</div>';
+  }
 
   h += '<div class="flag warn hidden" id="refErr" role="alert"></div>';
   h += '<button class="go" type="button" id="applyRef" style="margin-top:1rem">Update my figures</button>';
@@ -1963,7 +1991,8 @@ function refineHTML(r){
 function bindRefinements(r){
   var b = $('applyRef'); if (!b) return;
   b.addEventListener('click', function(){
-    var hc = $('hc').value.trim(), hw = $('hw').value.trim(), fp = $('fp').value;
+    var fpEl = $('fp');
+    var hc = $('hc').value.trim(), hw = $('hw').value.trim(), fp = fpEl ? fpEl.value : (st.fp || '');
     var bad = null;
     if (hc !== '' && wholeOrNull(hc) === null) bad = 'Enter the number of people as a whole number, zero or more.';
     else if (hw !== '' && amountOrNull(hw) === null) bad = 'Enter their total pay as a number, zero or more.';

@@ -36,7 +36,8 @@ PAGE_MODIFIED = {
     "/deadlines-2027": "2026-10-14",
     "/payroll-providers": "2026-10-14",
     "/employee-notice": "2026-09-21",
-    "/private-plan-declaration-of-intent": "2026-09-21",
+    "/private-plan-declaration-of-intent": "2026-12-12",
+    "/maryland-paid-family-leave": "2026-12-12",
     "/registration": "2026-09-21",
 }
 
